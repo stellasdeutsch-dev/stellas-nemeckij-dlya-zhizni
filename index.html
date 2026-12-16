@@ -241,15 +241,8 @@ mark{background:linear-gradient(transparent 56%,#FFE08A 56%) 0 0/100% 100% no-re
 .js mark{background-size:0 100%;transition:background-size .9s ease .25s}
 .js mark.on{background-size:100% 100%}
 .btn .ic{font-size:20px}
-/* free book, the very first thing on the page */
-.gift{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px;background:var(--ink);color:#fff;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));text-align:center;font-weight:700;line-height:1.35;transition:background .2s}
-.gift:hover{background:#000}
-.gift-t{display:inline-flex;align-items:center;gap:10px;text-align:left;text-wrap:balance}
-.gift-t .ic{font-size:24px;color:var(--yellow)}
-.gift-b{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:9px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:14.5px;line-height:1.15;transition:translate .2s,background .2s}
-.gift:hover .gift-b{translate:0 -2px;background:#F1AE00}
-.gift-b .ic{font-size:19px}
-@media(max-width:560px){.gift{font-size:13.5px}.gift-b{width:100%}}
+/* free book: the first button of the first screen */
+.hero .btn.gift{margin:0 0 22px;min-height:52px}
 /* hero art: the product on two phones */
 .hero-art .ph1,.hero-art .ph2{position:absolute;height:auto;filter:drop-shadow(0 22px 30px rgba(20,20,45,.22))}
 .hero-art .ph1{left:4%;bottom:34px;width:38%;rotate:-6deg}
@@ -338,11 +331,6 @@ mark{background:linear-gradient(transparent 56%,#FFE08A 56%) 0 0/100% 100% no-re
 .cta>p{margin-top:14px;color:var(--ink2)}
 .cta .tr{margin-top:12px}
 #final{padding-bottom:clamp(80px,8vw,110px)}
-/* in-app browser hint */
-.inapp{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:70;max-width:560px;margin:0 auto;background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(20,20,45,.3);padding:14px 16px;font-size:13.5px;line-height:1.4}
-.inapp[hidden]{display:none}
-.inapp div{display:flex;gap:10px;margin-top:10px;align-items:center;justify-content:space-between}
-.inapp .btn{min-height:44px;padding:0 18px;font-size:13.5px}
 /* animated main button */
 @keyframes pulse{0%,72%,100%{box-shadow:0 0 0 0 rgba(238,45,50,.0),0 10px 24px rgba(238,45,50,.28);scale:1}80%{scale:1.035}90%{box-shadow:0 0 0 14px rgba(238,45,50,0),0 10px 24px rgba(238,45,50,.28);scale:1}74%{box-shadow:0 0 0 0 rgba(238,45,50,.45),0 10px 24px rgba(238,45,50,.28)}}
 .pulse{animation:pulse 4.6s ease-in-out infinite}
@@ -400,10 +388,6 @@ footer{padding-block:28px calc(28px + 66px)}
 <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M4 9l8-6 8 6M6 9v9M10 9v9M14 9v9M18 9v9"/></symbol>
 <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
 </defs></svg>
-<a class="gift" href="https://t.me/stellas_d/11" target="_blank" rel="noopener" data-ev="book_top">
-  <span class="gift-t"><svg class="ic"><use href="#i-file"/></svg><span>Бесплатно: вся грамматика немецкого в&nbsp;20&nbsp;таблицах</span></span>
-  <span class="gift-b">Забрать в Telegram<svg class="ic"><use href="#i-arrow-right"/></svg></span>
-</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top"><img src="media/logo.webp" alt="" width="34" height="34"><span>stellas<small>немецкий без воды</small></span></a>
   <nav class="nav" aria-label="Разделы"><a href="#pain">Знакомо?</a><a href="#how">Как это работает</a><a href="#inside">Что внутри</a><a href="#reviews">Отзывы</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></nav>
@@ -417,6 +401,7 @@ footer{padding-block:28px calc(28px + 66px)}
   <div class="wrap">
     <div class="hero-g">
       <div class="hero-t">
+        <a class="btn y gift" href="https://t.me/stellas_d/11" target="_blank" rel="noopener" data-ev="book_top"><svg class="ic"><use href="#i-file"/></svg>Забрать книгу бесплатно</a>
         <h1>Немецкий, с которым не <em>замираешь</em> у врача и в <span lang="de">Jobcenter</span></h1>
         <div class="lead"><i></i><p>Платформа A0–C1, <mark>объяснения <span style="white-space:nowrap">по-русски.</span></mark></p></div>
         <a class="btn r big buy pulse" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener" data-ev="buy_hero">Получить доступ<svg class="ic"><use href="#i-arrow-right"/></svg></a>
@@ -636,7 +621,6 @@ footer{padding-block:28px calc(28px + 66px)}
 </main>
 <footer><div class="wrap"><a class="brand" href="#top"><img src="media/logo.webp" alt="" width="34" height="34"><span>stellas<small>немецкий без воды</small></span></a><p>Вопросы: <a href="https://t.me/stellasdeutsch" target="_blank" rel="noopener">Telegram</a></p></div></footer>
 <div class="dock" id="dock" aria-hidden="true"><p><b>Платформа</b></p><a class="btn r buy" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener" tabindex="-1" data-ev="buy_dock">Получить доступ</a></div>
-<div class="inapp" id="inapp" hidden><p>Открой страницу в браузере: нажми <b>⋯</b> и выбери “Открыть в браузере”. Так оплата пройдёт без проблем.</p><div><button type="button" class="btn k" id="copyLink">Скопировать ссылку</button><button type="button" class="ix" id="inappX" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div></div>
 <dialog class="lb" id="lb" aria-label="Снимок крупно"><button type="button" class="ix" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button><img alt=""></dialog>
 
 <script>
@@ -697,12 +681,6 @@ function appInit(){
     var c=/Almaty|Aqtobe|Aqtau|Atyrau|Oral|Qyzylorda|Qostanay/.test(tz)?'kz':/Moscow|Kaliningrad|Samara|Yekaterinburg|Omsk|Novosibirsk|Krasnoyarsk|Irkutsk|Vladivostok|Volgograd|Saratov|Barnaul|Tomsk|Yakutsk|Chita|Kamchatka|Magadan|Ulyanovsk|Astrakhan|Kirov|Novokuznetsk/.test(tz)?'ru':/^Europe\/(Berlin|Vienna|Zurich)/.test(tz)?'eu':'';
     if(c){ var el=$('[data-pay="'+c+'"]'); if(el){ el.open=true; el.parentNode.insertBefore(el,el.parentNode.firstChild); } }
     $$('.qa').forEach(function(q){ var s=$('summary',q); s.addEventListener('click',function(){ if(!q.open) track(q.dataset.pay?'pay_open':'faq_open',{q:s.textContent.trim()}); }); q.addEventListener('toggle',function(){ if(G) ScrollTrigger.refresh(); }); });
-  })();
-
-  /* Instagram / Facebook / TikTok in-app browser */
-  (function(){ var box=$('#inapp'), inapp=/Instagram|FBAN|FBAV|musical_ly|BytedanceWebview/i.test(navigator.userAgent)||utm.get('inapp')==='1'; if(!box||!inapp) return; box.hidden=false; track('inapp_banner_shown');
-    $('#inappX').onclick=function(){ box.hidden=true; };
-    $('#copyLink').onclick=function(){ var b=this; function done(){ b.textContent='Ссылка скопирована'; track('inapp_copy_link'); } if(navigator.clipboard) navigator.clipboard.writeText(location.href).then(done,function(){ prompt('Скопируй ссылку',location.href); }); else prompt('Скопируй ссылку',location.href); };
   })();
 
   /* video */
