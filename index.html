@@ -225,11 +225,6 @@ a.stp:hover{box-shadow:var(--sh2);translate:0 -4px}
 .cta h3{font-size:clamp(18px,2vw,23px);font-weight:600;line-height:1.35}
 .cta .btn{margin-top:16px;width:100%}
 .rib{position:absolute;left:50%;bottom:-26px;margin-left:-36px;width:72px;height:26px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;box-shadow:0 -6px 24px rgba(30,30,50,.14);display:flex;justify-content:center;align-items:center;gap:16px;padding:9px max(16px,env(safe-area-inset-right,0px)) calc(9px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transform:translateY(110%);transition:transform .3s}
-.dock.show{transform:none}
-.dock p{font-size:13px;color:var(--mute);font-weight:600;line-height:1.2}
-.dock p b{display:block;font-size:20px;color:var(--red);font-weight:800}
-.dock .btn{min-height:46px;padding:0 22px;font-size:14px}
 footer{padding-block:28px calc(28px + 66px);text-align:center;font-size:13px;color:var(--mute)}
 footer a{color:var(--ink);font-weight:700;transition:color .2s}footer a:hover{color:var(--red)}
 footer .brand{justify-content:center;margin-bottom:8px;color:var(--ink);text-align:left}
@@ -335,7 +330,7 @@ mark{background:linear-gradient(transparent 56%,#FFE08A 56%) 0 0/100% 100% no-re
 @keyframes pulse{0%,72%,100%{box-shadow:0 0 0 0 rgba(238,45,50,.0),0 10px 24px rgba(238,45,50,.28);scale:1}80%{scale:1.035}90%{box-shadow:0 0 0 14px rgba(238,45,50,0),0 10px 24px rgba(238,45,50,.28);scale:1}74%{box-shadow:0 0 0 0 rgba(238,45,50,.45),0 10px 24px rgba(238,45,50,.28)}}
 .pulse{animation:pulse 4.6s ease-in-out infinite}
 .pulse:hover{animation-play-state:paused}
-footer{padding-block:28px calc(28px + 66px)}
+footer{padding-block:28px}
 /* phone fixes */
 .pn img{width:auto;height:88px;top:-44px}
 .pn>div{padding-top:60px}
@@ -620,7 +615,6 @@ footer{padding-block:28px calc(28px + 66px)}
 </section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#top"><img src="media/logo.webp" alt="" width="34" height="34"><span>stellas<small>немецкий без воды</small></span></a><p>Вопросы: <a href="https://t.me/stellasdeutsch" target="_blank" rel="noopener">Telegram</a></p></div></footer>
-<div class="dock" id="dock" aria-hidden="true"><p><b>Платформа</b></p><a class="btn r buy" href="https://app.lava.top/801303618?tabId=products&amp;sort=published" target="_blank" rel="noopener" tabindex="-1" data-ev="buy_dock">Получить доступ</a></div>
 <dialog class="lb" id="lb" aria-label="Снимок крупно"><button type="button" class="ix" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button><img alt=""></dialog>
 
 <script>
@@ -687,10 +681,6 @@ function appInit(){
   var pio='IntersectionObserver' in window?new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.poster=e.target.dataset.poster; pio.unobserve(e.target); } }); },{rootMargin:'900px 0px'}):null;
   $$('video.vid').forEach(function(v){ v.muted=true; pio?pio.observe(v):(v.poster=v.dataset.poster); if(reduce) return; whenVisible(v,function(){ try{ v.preload='auto'; var p=v.play(); p&&p.catch(function(){}); }catch(e){} },function(){ try{ v.pause(); }catch(e){} }); });
 
-  /* sticky buy bar: after the first screen, hidden while the price or final button is on screen */
-  var dk=$('#dock'); if(dk&&'IntersectionObserver' in window){ var past=false, on={}; function up(){ var s=past&&!on.prices&&!on.final; dk.classList.toggle('show',s); dk.setAttribute('aria-hidden',!s); $('a',dk).tabIndex=s?0:-1; }
-    new IntersectionObserver(function(e){ past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0; up(); }).observe($('.hero .btn'));
-    [['prices','.prices'],['final','#final .cta']].forEach(function(p){ new IntersectionObserver(function(e){ on[p[0]]=e[0].isIntersecting; up(); }).observe($(p[1])); }); }
   if(G){ addEventListener('load',function(){ ScrollTrigger.refresh(); }); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); }); }
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',appInit); else appInit();
